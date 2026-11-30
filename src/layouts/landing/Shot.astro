@@ -2,7 +2,7 @@
 // A real app screenshot, either in a phone/tablet frame ("device") or as a
 // rounded crop card ("crop"). Files come from public/shots (see src/i18n/shots.ts).
 import type { Locale } from "@/i18n/locales";
-import { shot } from "@/i18n/shots";
+import { maybeShot, shot } from "@/i18n/shots";
 
 interface Props {
   locale: Locale;
@@ -13,11 +13,14 @@ interface Props {
   eager?: boolean;
   class?: string;
   style?: string;
+  /** Render nothing (instead of failing the build) when the shot isn't imported yet. */
+  optional?: boolean;
 }
-const { locale, name, variant = "crop", alt = "", eager = false, class: cls, style } = Astro.props;
-const s = await shot(locale, name);
+const { locale, name, variant = "crop", alt = "", eager = false, class: cls, style, optional = false } = Astro.props;
+const s = optional ? await maybeShot(locale, name) : await shot(locale, name);
 ---
 
+{s && (
 <figure
   class:list={["shot", `shot-${variant}`, cls]}
   style={`--ar:${s.width} / ${s.height};${style ?? ""}`}
@@ -34,3 +37,4 @@ const s = await shot(locale, name);
     fetchpriority={eager ? "high" : undefined}
   />
 </figure>
+)}

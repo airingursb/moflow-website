@@ -839,21 +839,128 @@ h2 {
 }
 .tarot-visual {
   position: relative;
-  height: 640px;
+  height: 600px;
 }
-.tarot-phone {
+.tcard {
   position: absolute;
-  width: 290px;
-  left: 8%;
-  top: 0;
+  width: 46%;
+  max-width: 300px;
+  aspect-ratio: 2 / 3;
+  left: 50%;
+  top: 50%;
+  border-radius: 18px;
+  overflow: hidden;
+  container-type: inline-size;
+  box-shadow:
+    0 0 0 1px rgba(230, 207, 152, 0.35),
+    0 40px 60px -30px rgba(20, 26, 54, 0.6),
+    0 14px 28px -12px rgba(20, 26, 54, 0.35);
 }
-.tarot-card {
+.tcard img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* numeral and name in the painted cartouches, as the app sets them */
+.tc-num,
+.tc-name {
   position: absolute;
-  width: 300px;
-  right: 2%;
-  bottom: 10px;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #e6cf98;
+  font-family: "Iowan Old Style", "Songti SC", "Hiragino Mincho ProN", "AppleMyungjo", Georgia, serif;
+  font-weight: 600;
+  white-space: nowrap;
+  text-shadow: 0 0.5px 0.6px rgba(0, 0, 0, 0.45);
+  line-height: 1;
+}
+.tc-num {
+  top: 4.5%;
+  font-size: 4.8cqw;
+  letter-spacing: 0.6cqw;
+}
+.tc-name {
+  top: 91.5%;
+  font-size: 5.8cqw;
+  letter-spacing: 0.5cqw;
+}
+.tc-center {
+  width: 54%;
+  max-width: 340px;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+}
+.tc-left {
+  transform: translate(-96%, -46%) rotate(-11deg);
+  z-index: 1;
+}
+.tc-right {
+  transform: translate(-4%, -46%) rotate(11deg);
   z-index: 2;
 }
+.sparkle {
+  position: absolute;
+  z-index: 4;
+  font-size: 26px;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: bob 5s ease-in-out infinite;
+}
+.s1 { left: 6%; top: 6%; }
+.s2 { right: 8%; top: 4%; font-size: 20px; animation-delay: -2s; }
+.s3 { right: 4%; bottom: 10%; font-size: 18px; animation-delay: -3s; }
+.tarot-screens {
+  list-style: none;
+  margin: 72px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  align-items: end;
+}
+.tarot-screens .shot {
+  border-radius: 24px;
+  aspect-ratio: 1.4;
+}
+.tarot-screens .shot img {
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+.tarot-screens p {
+  margin-top: 14px;
+  text-align: center;
+  font-weight: 800;
+  color: var(--ink-2);
+}
+.tarot-screens b {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: #2c2741;
+  color: #fff;
+  font-size: 12px;
+  vertical-align: 2px;
+}
+.card-art {
+  position: relative;
+  height: 220px;
+  margin-top: 16px;
+}
+.card-art img {
+  position: absolute;
+  filter: drop-shadow(0 14px 18px rgba(80, 60, 120, 0.18));
+  animation: bob 6s ease-in-out infinite;
+}
+.card-art img:nth-child(1) { width: 140px; left: calc(50% - 70px); top: 30px; }
+.card-art img:nth-child(2) { width: 54px; left: 22%; top: 40px; animation-delay: -2s; }
+.card-art img:nth-child(3) { width: 40px; right: 24%; top: 120px; animation-delay: -4s; }
 .steps {
   list-style: none;
   margin: 0;
@@ -998,9 +1105,10 @@ h2 {
     gap: 32px;
   }
   .tarot-visual {
-    max-width: 520px;
+    max-width: 560px;
     width: 100%;
     margin: 0 auto;
+    height: 520px;
   }
   .steps {
     max-width: 560px;
@@ -1016,16 +1124,13 @@ h2 {
 }
 @media (max-width: 540px) {
   .tarot-visual {
-    height: 500px;
+    height: 400px;
   }
-  .tarot-phone {
-    width: 226px;
-    left: 0;
-  }
-  .tarot-card {
-    width: 220px;
-    right: 0;
-    border-radius: 20px;
+  .tarot-screens {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    max-width: 360px;
+    margin: 48px auto 0;
   }
   .get-grid {
     grid-template-columns: 1fr;

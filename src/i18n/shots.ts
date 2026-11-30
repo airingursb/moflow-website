@@ -41,3 +41,12 @@ export async function shot(locale: Locale, key: string): Promise<Shot> {
   }
   throw new Error(`No screenshot "${key}" for ${locale}; run scripts/import-shots.mjs`);
 }
+
+/** Like `shot`, but resolves to null when no locale has the file yet. */
+export async function maybeShot(locale: Locale, key: string): Promise<Shot | null> {
+  try {
+    return await shot(locale, key);
+  } catch {
+    return null;
+  }
+}

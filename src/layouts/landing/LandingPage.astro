@@ -11,6 +11,7 @@ import {
   homePath,
   type Locale,
 } from "@/i18n/locales";
+import { maybeShot } from "@/i18n/shots";
 import { getCollection } from "astro:content";
 import Shot from "./Shot.astro";
 import StoreButton from "./StoreButton.astro";
@@ -41,6 +42,22 @@ const noteParts = (s: string) => s.split(" · ");
 const BALLS = ["e4000", "e6000", "e5000", "e1000", "e3000", "e2000"];
 const JAR_BALLS = ["e6000", "e4000", "e1000", "e5000", "e6000", "e3000", "e4000", "e2000", "e6000", "e5000", "e4000", "e1000"];
 const STEP_BALLS = ["e6000", "e1000", "e4000", "e5000", "e0"];
+
+// Real card art from the app (moflow-assets tarot/v1, 720×1080, cartouches left empty);
+// numeral and name are typeset on top like the app does (TarotArtTitles), names from tarot_deck.<locale>.json.
+const CARD_NAMES: Record<Locale, Record<number, string>> = {
+  "zh-Hans": { 17: "星星", 18: "月亮", 19: "太阳" },
+  "zh-Hant": { 17: "星星", 18: "月亮", 19: "太陽" },
+  en: { 17: "THE STAR", 18: "THE MOON", 19: "THE SUN" },
+  ja: { 17: "星", 18: "月", 19: "太陽" },
+  ko: { 17: "별", 18: "달", 19: "태양" },
+};
+const TAROT_CARDS = [
+  { id: 18, numeral: "XVIII", cls: "tc-left" },
+  { id: 19, numeral: "XIX", cls: "tc-right" },
+  { id: 17, numeral: "XVII", cls: "tc-center" },
+];
+const hasWriteShot = (await maybeShot(locale, "write@top")) !== null;
 
 const footerLegal = [
   { href: "/privacy-policy", label: c.footer.privacy },
@@ -208,7 +225,17 @@ const jsonLd = {
               <h3>{chunks(c.write.title).map((s) => <span class="chunk">{s}</span>)}</h3>
               <p>{c.write.body}</p>
             </div>
-            <Shot locale={locale} name="write@top" class="card-shot" alt={alt(c.write.title)} />
+            {
+              hasWriteShot ? (
+                <Shot locale={locale} name="write@top" class="card-shot" alt={alt(c.write.title)} />
+              ) : (
+                <div class="card-art" aria-hidden="true">
+                  <img src="/art/figure_e6000.webp" width="120" height="120" alt="" loading="lazy" />
+                  <img src="/art/ball_e4000.webp" width="56" height="56" alt="" loading="lazy" />
+                  <img src="/art/ball_e1000.webp" width="40" height="40" alt="" loading="lazy" />
+                </div>
+              )
+            }
           </article>
           <article class="card card-amber">
             <div class="card-copy">
@@ -263,10 +290,20 @@ const jsonLd = {
           </header>
 
           <div class="tarot-grid">
-            <div class="tarot-visual">
-              <div class="halo" style="--glow: var(--glow-lilac)" aria-hidden="true"></div>
-              <Shot locale={locale} name="tarot-ritual" variant="phone" class="tarot-phone" alt={alt(c.tarot.steps[0].title)} />
-              <Shot locale={locale} name="tarot@card" class="tarot-card" alt={alt(c.tarot.get_title)} />
+            <div class="tarot-visual" aria-hidden="true">
+              <div class="halo" style="--glow: var(--glow-lilac)"></div>
+              {
+                TAROT_CARDS.map((t) => (
+                  <div class:list={["tcard", t.cls]}>
+                    <img src={`/art/tarot/c${t.id}.webp`} width="600" height="900" alt="" loading="lazy" />
+                    <span class="tc-num">{t.numeral}</span>
+                    <span class="tc-name">{CARD_NAMES[locale][t.id]}</span>
+                  </div>
+                ))
+              }
+              <span class="sparkle s1">✦</span>
+              <span class="sparkle s2">✧</span>
+              <span class="sparkle s3">✦</span>
             </div>
             <ol class="steps">
               {
@@ -285,6 +322,21 @@ const jsonLd = {
               }
             </ol>
           </div>
+
+          <ul class="tarot-screens">
+            <li>
+              <Shot locale={locale} name="tarot-ritual@fan" alt={alt(c.tarot.steps[3].title)} />
+              <p><b>4</b>{c.tarot.steps[3].title}</p>
+            </li>
+            <li>
+              <Shot locale={locale} name="tarot-reveal@card" alt={alt(c.tarot.steps[4].title)} />
+              <p><b>5</b>{c.tarot.steps[4].title}</p>
+            </li>
+            <li>
+              <Shot locale={locale} name="tarot@card" alt={alt(c.tarot.get_title)} />
+              <p><b>✦</b>{c.tarot.get_title}</p>
+            </li>
+          </ul>
 
           <div class="tarot-get">
             <h3 class="get-title">{c.tarot.get_title}</h3>

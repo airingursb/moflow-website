@@ -3,7 +3,9 @@
 //
 //   node scripts/import-shots.mjs <raw-root> [locale ...]
 //
-// <raw-root>/<locale>/<id>.png  ->  public/shots/<locale>/<id>.webp        (full screen, if configured)
+// Reads <raw-root>/iphone/<locale>/<id>.png (capture.sh layout), falling back
+// to <raw-root>/<locale>/<id>.png.
+// <raw-root>/[iphone/]<locale>/<id>.png  ->  public/shots/<locale>/<id>.webp        (full screen, if configured)
 //                                   public/shots/<locale>/<id>@<crop>.webp (each crop)
 // Slots and crop boxes live in src/i18n/shots.json. A locale without a given
 // shot falls back at build time (see src/i18n/shots.ts), so partial sets are fine.
@@ -23,8 +25,8 @@ if (!rawRoot) {
 const MAX_CROP_WIDTH = 1100;
 
 for (const locale of only.length ? only : LOCALES) {
-  const dir = path.join(rawRoot, locale);
-  if (!fs.existsSync(dir)) continue;
+  const dir = [path.join(rawRoot, "iphone", locale), path.join(rawRoot, locale)].find((d) => fs.existsSync(d));
+  if (!dir) continue;
   const out = path.join(root, "public/shots", locale);
   fs.mkdirSync(out, { recursive: true });
   for (const [id, slot] of Object.entries(config)) {
