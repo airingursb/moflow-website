@@ -792,8 +792,12 @@ h2 {
   font-size: 17px;
   max-width: 28em;
 }
+.card-copy {
+  margin-bottom: 32px;
+}
+/* sit flush at the card's bottom edge so every card's screen bleeds the same way */
 .card-shot {
-  margin-top: 32px;
+  margin-top: auto;
   width: 100%;
   max-width: 420px;
   align-self: center;
@@ -817,8 +821,10 @@ h2 {
   .card-copy p:not(.tag) {
     font-size: 16px;
   }
+  .card-copy {
+    margin-bottom: 24px;
+  }
   .card-shot {
-    margin-top: 24px;
     max-height: 340px;
     border-radius: 20px 20px 0 0;
   }
