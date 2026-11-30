@@ -1,91 +1,140 @@
 {
   "meta": {
-    "title": "MoFlow 2.0 · Keep every feeling in a jar",
-    "description": "A gentle mood journal: each entry drops a mood ball into this month's jar, and a letter about your week arrives every Sunday. iPhone, iPad and Apple Watch."
+    "title": "MoFlow 2.0 · Keep your feelings in a jar",
+    "description": "Write a line, pick a mood, drop it in the jar. MoFlow 2.0 is rebuilt from scratch: a mood jar, writing with AI, a weekly letter and a daily tarot card. For iPhone, iPad, foldables and Apple Watch."
+  },
+  "nav": {
+    "features": "Features",
+    "tarot": "Daily tarot",
+    "privacy": "Privacy",
+    "faq": "FAQ",
+    "download": "Download",
+    "language": "Language"
   },
   "hero": {
-    "eyebrow": "MoFlow 2.0",
-    "title": "Keep every feeling in a jar",
-    "sub": "Write about today and it becomes a little coloured ball. Tilt it, shake it, tap to reread. Day by day, the jar fills up.",
-    "cta": "Download on the App Store"
+    "eyebrow": "Introducing MoFlow 2.0",
+    "title": "Keep your feelings in a jar",
+    "sub": "Write a line, pick a mood, and it becomes a little glowing ball. One a day, and a month becomes a whole jar of you.",
+    "cta": "Download free on the App Store",
+    "note": "iPhone · iPad · Apple Watch · iOS 18 or later"
   },
-  "features": [
-    {
-      "id": "jar",
-      "title": "Today's jar",
-      "body": "Every mood from this month lives in the jar, and today's new balls glow. Tap one to read what you wrote."
-    },
-    {
-      "id": "write",
-      "title": "Write your way",
-      "body": "Words and photos in one entry, or just a quick line. Stuck? Write with AI and let it ask you a question."
-    },
-    {
-      "id": "cabinet",
-      "title": "Jar shelf and calendar",
-      "body": "One jar a month, lid on, lined up on a shelf. Flip the calendar and read any day from start to finish."
-    },
-    {
-      "id": "letter",
-      "title": "A weekly letter",
-      "body": "Every Sunday at 9 pm, MoFlow reads your week and writes to you: your moods, how you coped, ideas worth noticing."
-    },
-    {
-      "id": "insight",
-      "title": "It gets to know you",
-      "body": "Your profile reads like a small book about you. Xiaolan remembers what you share, and you can view or clear it."
-    },
-    {
-      "id": "everywhere",
-      "title": "On every screen",
-      "body": "iPhone, iPad, foldable iPhone and Apple Watch. Log a moment from widgets, Control Center or Siri."
+  "jar": {
+    "tag": "Mood jar",
+    "title": "Feelings you can see",
+    "body": "Open the app to this month's jar. Tilt your phone and the balls roll; tap one to land back on what you wrote that day."
+  },
+  "write": {
+    "tag": "Write",
+    "title": "One line counts",
+    "body": "Words, photos or your voice. Stuck? Tap Write with AI and it asks you one good question."
+  },
+  "ritual": {
+    "tag": "Into the jar",
+    "title": "Drop it in yourself",
+    "body": "Pick a mood, slide to how warm it feels inside, and plop. It's in the jar."
+  },
+  "shelf": {
+    "tag": "Jar shelf",
+    "title": "Close the lid on every month",
+    "body": "At month's end, the jar goes up on the shelf and a year lines up. Flip the calendar to reread any day."
+  },
+  "letter": {
+    "tag": "Weekly letter",
+    "title": "A letter for you, every Sunday night",
+    "body": "Every Sunday at 9 pm, MoFlow reads your week and writes back: what mattered, how you got through it, and one thing to try next."
+  },
+  "insight": {
+    "tag": "Insights",
+    "title": "A little book about you",
+    "body": "Unpack any entry: what happened, what you thought, how you reacted. The more you write, the better it spots the thoughts that keep coming back."
+  },
+  "tarot": {
+    "tag": "Daily tarot",
+    "title": "One card a day, just for today",
+    "sub": "A one-minute ritual in Explore. 78 cards, upright or reversed, and your daily draw is free.",
+    "steps": [
+      { "title": "Calm", "body": "Breathe in for 4, out for 4, and hold today's question gently in mind." },
+      { "title": "Shuffle", "body": "Drag the deck open, tap, or just shake your phone." },
+      { "title": "Cut", "body": "Three piles. Pick the one that catches your eye." },
+      { "title": "Draw", "body": "Swipe through the fan and stop on the card that speaks to you." },
+      { "title": "Flip", "body": "Tap to turn it over. Which card is it, upright or reversed?" }
+    ],
+    "get_title": "Then you get",
+    "get": [
+      { "title": "Keywords", "body": "The card's upright or reversed keywords at a glance." },
+      { "title": "A reading with your week", "body": "Written just for you, from how you've felt over the last 7 days." },
+      { "title": "Today's small step", "body": "One small thing you can do today." },
+      { "title": "A question to write", "body": "A journal prompt that opens the editor in one tap." }
+    ],
+    "facts": ["A new card at midnight, your time", "Card guide, tarot calendar and favorites", "Members also get the three-card and emotion spreads"],
+    "horoscope": {
+      "title": "Plus your daily horoscope",
+      "body": "Add your birthday for four daily scores and a reading for today."
     }
-  ],
+  },
+  "devices": {
+    "tag": "Every screen",
+    "title": "Big screens, side by side",
+    "body": "On iPad and foldables, your list and your entry sit side by side. Log a mood from Apple Watch, or from widgets, Control Center and Siri."
+  },
   "privacy": {
-    "title": "Yours and only yours",
-    "body": "MoFlow has no ads and never sells your entries. What you write is yours to keep.",
+    "tag": "Privacy",
+    "title": "Yours, and only yours",
+    "body": "No ads. No selling your data. What you write is only used to look after you.",
     "points": [
-      "App lock with Face ID. Widgets hide their content while it's on",
+      "Face ID app lock, and widgets hide their content too",
       "Speech becomes text on your device, never uploaded for recognition",
-      "Only you can read your weekly letters and profile",
-      "View, edit or clear your memories anytime",
+      "Questions you ask the tarot stay on your phone",
+      "See, edit or clear what MoFlow remembers, anytime",
       "Export your entries whenever you like"
     ],
-    "link_label": "Read the Privacy Policy",
-    "link": "https://moflow.ursb.me/privacy-policy"
+    "link": "Read the Privacy Policy"
   },
-  "whats_new": {
-    "title": "What's new in 2.0",
-    "intro": "We rebuilt the whole app from scratch. All your entries are still here.",
+  "news": {
+    "tag": "New in 2.0",
+    "title": "Rebuilt from scratch. Your entries came too.",
     "items": [
-      "Built natively: faster, steadier, soft and rounded everywhere",
-      "The mood jar and jar shelf: fill it daily, put it away monthly",
-      "A new editor with photos, quick notes and Write with AI",
-      "Weekly letters, with pictures and words, written to you",
-      "Side-by-side layouts for iPad and foldable iPhone",
-      "New widgets, Control Center controls, Siri and Apple Watch"
+      "Native rewrite: faster, steadier, smoother",
+      "The mood jar and jar shelf",
+      "A new editor, with AI to help you write",
+      "Weekly letters",
+      "Daily tarot and horoscope",
+      "iPad, foldables, Apple Watch and widgets"
     ]
   },
-  "faq": [
-    {
-      "q": "Will my old entries come over to 2.0?",
-      "a": "Yes. The first time you sign in with your existing account, your past entries move over automatically. Just use the same sign-in method as before (Apple or Google)."
-    },
-    {
-      "q": "Which devices does MoFlow support?",
-      "a": "MoFlow needs iOS 18 or later. It works on iPhone, iPad and foldable iPhone, and you can log moods quickly on Apple Watch."
-    },
-    {
-      "q": "Is MoFlow free?",
-      "a": "Yes, it's free to download and use: entries, quick notes, the jar and the calendar. Optional memberships unlock more AI analysis, weekly letters, Chat, memories and more."
-    },
-    {
-      "q": "What happens to what I write?",
-      "a": "Your entries are there for you. AI reads them only to write your analyses, letters and profile. MoFlow has no ads and never sells your entries, and you can turn on app lock or export everything anytime."
-    },
-    {
-      "q": "Can MoFlow replace a therapist?",
-      "a": "No. MoFlow is a self-care tool for noticing and looking after everyday feelings. It isn't a medical product and doesn't diagnose or treat anything. If you're in crisis, please contact local emergency services or a professional."
-    }
-  ]
+  "faq": {
+    "title": "Questions",
+    "items": [
+      { "q": "Will my old entries come over to 2.0?", "a": "Yes. The first time you sign in with your existing account, everything moves over automatically. Just use the same sign-in method as before (Apple or Google)." },
+      { "q": "Is MoFlow free?", "a": "It's free to download, and entries, quick notes, the jar, the calendar and your daily card are free to use. Optional memberships unlock more AI analysis, weekly letters, Chat, memories and more spreads." },
+      { "q": "Which devices does it support?", "a": "iOS 18 or later on iPhone, iPad and foldable iPhone, plus quick mood logging on Apple Watch." },
+      { "q": "What happens to what I write?", "a": "It's there for you. AI reads your entries only to write your analyses, letters and profile. MoFlow has no ads and never sells your entries." },
+      { "q": "Is there an Android version?", "a": "2.0 is iOS only for now. Android users can keep using the current version while a new Android app is in the works." },
+      { "q": "Can MoFlow replace therapy?", "a": "No. MoFlow is a self-care tool for noticing and looking after everyday feelings. It isn't a medical product and doesn't diagnose or treat anything. Tarot and horoscopes are a playful way to reflect. If you're in crisis, please contact local emergency services or a professional." }
+    ]
+  },
+  "download": {
+    "title": "Start with one ball today",
+    "sub": "Write your first line, and the jar starts filling.",
+    "cta": "Download free on the App Store",
+    "note": "iPhone · iPad · Apple Watch · iOS 18 or later"
+  },
+  "footer": {
+    "tagline": "Let your feelings flow.",
+    "product": "Product",
+    "story": "Our story",
+    "newsletter": "Newsletter",
+    "legal": "Legal",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Use",
+    "subscription": "Subscription Terms",
+    "delete_account": "Delete account",
+    "legal_note": "Legal documents are currently available in Simplified Chinese.",
+    "contact": "Contact",
+    "disclaimer": "MoFlow is a self-care tool and does not provide medical diagnosis or treatment."
+  },
+  "alt": {
+    "screenshot": "MoFlow screenshot: ",
+    "app_store": "Download MoFlow free on the App Store"
+  }
 }

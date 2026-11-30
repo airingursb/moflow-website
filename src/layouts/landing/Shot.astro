@@ -1,0 +1,36 @@
+---
+// A real app screenshot, either in a phone/tablet frame ("device") or as a
+// rounded crop card ("crop"). Files come from public/shots (see src/i18n/shots.ts).
+import type { Locale } from "@/i18n/locales";
+import { shot } from "@/i18n/shots";
+
+interface Props {
+  locale: Locale;
+  /** "<id>" for a full screen, "<id>@<crop>" for a crop. */
+  name: string;
+  variant?: "phone" | "tablet" | "crop";
+  alt?: string;
+  eager?: boolean;
+  class?: string;
+  style?: string;
+}
+const { locale, name, variant = "crop", alt = "", eager = false, class: cls, style } = Astro.props;
+const s = await shot(locale, name);
+---
+
+<figure
+  class:list={["shot", `shot-${variant}`, cls]}
+  style={`--ar:${s.width} / ${s.height};${style ?? ""}`}
+  data-shot={name}
+  data-shot-locale={s.locale}
+>
+  <img
+    src={s.src}
+    width={s.width}
+    height={s.height}
+    alt={alt}
+    loading={eager ? "eager" : "lazy"}
+    decoding={eager ? "sync" : "async"}
+    fetchpriority={eager ? "high" : undefined}
+  />
+</figure>

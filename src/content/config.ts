@@ -28,63 +28,49 @@ const pagesCollection = defineCollection({
   }),
 });
 
-// Landing page copy, one JSON file per locale (src/content/landing/<locale>.json).
-// Generated from the marketing copy file by scripts/import-copy.mjs.
+// Homepage copy, one JSON file per locale (src/content/landing/<locale>.json).
+const block = z.object({ tag: z.string(), title: z.string(), body: z.string() });
+const titled = z.object({ title: z.string(), body: z.string() });
 const landingCollection = defineCollection({
   type: "data",
   schema: z.object({
     meta: z.object({ title: z.string(), description: z.string() }),
-    hero: z.object({ eyebrow: z.string(), title: z.string(), sub: z.string(), cta: z.string() }),
-    features: z.array(
-      z.object({
-        id: z.enum(["jar", "write", "cabinet", "letter", "insight", "everywhere"]),
-        title: z.string(),
-        body: z.string(),
-      }),
-    ),
-    privacy: z.object({
-      title: z.string(),
-      body: z.string(),
-      points: z.array(z.string()),
-      link_label: z.string(),
-      link: z.string(),
-    }),
-    whats_new: z.object({ title: z.string(), intro: z.string(), items: z.array(z.string()) }),
-    faq: z.array(z.object({ q: z.string(), a: z.string() })),
-  }),
-});
-
-// Site chrome strings per locale (src/content/ui/<locale>.json), edited by hand.
-const featureTags = z.object({
-  jar: z.string(),
-  write: z.string(),
-  cabinet: z.string(),
-  letter: z.string(),
-  insight: z.string(),
-  everywhere: z.string(),
-});
-const uiCollection = defineCollection({
-  type: "data",
-  schema: z.object({
     nav: z.object({
       features: z.string(),
+      tarot: z.string(),
       privacy: z.string(),
-      whats_new: z.string(),
       faq: z.string(),
       download: z.string(),
       language: z.string(),
     }),
-    hero_note: z.string(),
-    feature_tags: featureTags,
-    sections: z.object({
-      features_eyebrow: z.string(),
-      features_title: z.string(),
-      features_sub: z.string(),
-      privacy_eyebrow: z.string(),
-      whats_new_eyebrow: z.string(),
-      faq_title: z.string(),
+    hero: z.object({ eyebrow: z.string(), title: z.string(), sub: z.string(), cta: z.string(), note: z.string() }),
+    jar: block,
+    write: block,
+    ritual: block,
+    shelf: block,
+    letter: block,
+    insight: block,
+    tarot: z.object({
+      tag: z.string(),
+      title: z.string(),
+      sub: z.string(),
+      steps: z.array(titled).length(5),
+      get_title: z.string(),
+      get: z.array(titled).length(4),
+      facts: z.array(z.string()),
+      horoscope: titled,
     }),
-    download: z.object({ title: z.string(), subtitle: z.string(), cta: z.string(), note: z.string() }),
+    devices: block,
+    privacy: z.object({
+      tag: z.string(),
+      title: z.string(),
+      body: z.string(),
+      points: z.array(z.string()),
+      link: z.string(),
+    }),
+    news: z.object({ tag: z.string(), title: z.string(), items: z.array(z.string()) }),
+    faq: z.object({ title: z.string(), items: z.array(z.object({ q: z.string(), a: z.string() })) }),
+    download: z.object({ title: z.string(), sub: z.string(), cta: z.string(), note: z.string() }),
     footer: z.object({
       tagline: z.string(),
       product: z.string(),
@@ -99,7 +85,7 @@ const uiCollection = defineCollection({
       contact: z.string(),
       disclaimer: z.string(),
     }),
-    alt: z.object({ screenshot: z.string(), ipad: z.string(), app_store: z.string() }),
+    alt: z.object({ screenshot: z.string(), app_store: z.string() }),
   }),
 });
 
@@ -108,5 +94,4 @@ export const collections = {
   blog: blogCollection,
   pages: pagesCollection,
   landing: landingCollection,
-  ui: uiCollection,
 };

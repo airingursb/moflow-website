@@ -1,0 +1,114 @@
+{
+  "_doc": "Screenshot slots. Each raw shot <id>.png becomes public/shots/<locale>/<id>.webp (when full > 0, the whole screen at that width) plus <id>@<crop>.webp for each crop ([x, y, w, h] as fractions of the raw image). Regenerate with: node scripts/import-shots.mjs <raw-root>",
+  "jar": {
+    "full": 780,
+    "crops": {
+      "zoom": [
+        0.14,
+        0.135,
+        0.72,
+        0.385
+      ]
+    }
+  },
+  "write": {
+    "full": 0,
+    "crops": {
+      "top": [
+        0,
+        0.095,
+        1,
+        0.45
+      ]
+    }
+  },
+  "ritual": {
+    "full": 0,
+    "crops": {
+      "sheet": [
+        0.02,
+        0.505,
+        0.96,
+        0.43
+      ]
+    }
+  },
+  "cabinet": {
+    "full": 0,
+    "crops": {
+      "shelf": [
+        0.02,
+        0.16,
+        0.96,
+        0.56
+      ]
+    }
+  },
+  "letter": {
+    "full": 0,
+    "crops": {
+      "top": [
+        0.02,
+        0.125,
+        0.96,
+        0.43
+      ]
+    }
+  },
+  "notes": {
+    "full": 0,
+    "crops": {
+      "top": [
+        0,
+        0.08,
+        1,
+        0.45
+      ]
+    }
+  },
+  "insight": {
+    "full": 0,
+    "crops": {
+      "top": [
+        0.02,
+        0.06,
+        0.96,
+        0.46
+      ]
+    }
+  },
+  "tarot": {
+    "full": 0,
+    "crops": {
+      "card": [
+        0,
+        0.06,
+        1,
+        0.4
+      ]
+    }
+  },
+  "tarot-ritual": {
+    "full": 780,
+    "crops": {}
+  },
+  "horoscope": {
+    "full": 0,
+    "crops": {
+      "score": [
+        0.035,
+        0.188,
+        0.93,
+        0.29
+      ]
+    }
+  },
+  "fold": {
+    "full": 1200,
+    "crops": {}
+  },
+  "explore": {
+    "full": 0,
+    "crops": {}
+  }
+}
