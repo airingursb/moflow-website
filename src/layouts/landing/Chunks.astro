@@ -1,0 +1,15 @@
+---
+// Heading text kept in phrase-sized pieces: breaks after "，" / "、" / ", " rather than mid-phrase.
+// Latin and Hangul need a real space between pieces; CJK punctuation already carries its own.
+import type { Locale } from "@/i18n/locales";
+
+interface Props {
+  text: string;
+  locale: Locale;
+}
+const { text, locale } = Astro.props;
+const parts = text.split(/(?<=[，、,])\s*/).filter(Boolean);
+const spaced = locale === "en" || locale === "ko";
+---
+
+{parts.map((s, i) => <>{i > 0 && spaced && " "}<span class="chunk">{s}</span></>)}

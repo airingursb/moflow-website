@@ -1,5 +1,5 @@
 {
-  "_doc": "Screenshot slots. Each raw shot <id>.png becomes public/shots/<locale>/<id>.webp (when full > 0, the whole screen at that width) plus <id>@<crop>.webp for each crop ([x, y, w, h] as fractions of the raw image). Regenerate with: node scripts/import-shots.mjs <raw-root> Crop boxes are [x, y, w, h] fractions of the raw screen; re-check them whenever raw shots are recaptured.",
+  "_doc": "Raw screenshot slots. Each id reads <raw-root>/<device>/<locale>/<src or id>.png (device defaults to iphone; falls back to <raw-root>/<locale>/). full>0 writes a full screen at that width; crops are [x, y, w, h] fractions of the raw screen. Re-check the boxes whenever raws are recaptured.",
   "jar": {
     "full": 780,
     "crops": {
@@ -18,18 +18,24 @@
         0,
         0.085,
         1,
-        0.24
+        0.37
+      ],
+      "tools": [
+        0,
+        0.912,
+        1,
+        0.05
       ]
     }
   },
   "cabinet": {
-    "full": 0,
+    "full": 780,
     "crops": {
       "shelf": [
         0.02,
         0.525,
         0.96,
-        0.335
+        0.36
       ]
     }
   },
@@ -60,20 +66,9 @@
     "crops": {
       "card": [
         0.02,
-        0.115,
+        0.122,
         0.96,
-        0.3
-      ]
-    }
-  },
-  "tarot-ritual": {
-    "full": 0,
-    "crops": {
-      "fan": [
-        0,
-        0.25,
-        1,
-        0.33
+        0.333
       ]
     }
   },
@@ -89,22 +84,8 @@
     }
   },
   "fold": {
-    "full": 1200,
-    "crops": {}
-  },
-  "tarot-reveal": {
-    "full": 0,
-    "crops": {
-      "card": [
-        0.1,
-        0.24,
-        0.8,
-        0.27
-      ]
-    }
-  },
-  "tarot-hub": {
-    "full": 0,
+    "device": "ipad",
+    "full": 1400,
     "crops": {}
   },
   "ritual-late": {
@@ -115,7 +96,16 @@
         0.27,
         0.7,
         0.32
+      ],
+      "toast": [
+        0.15,
+        0.065,
+        0.7,
+        0.06
       ]
+    },
+    "trim": {
+      "toast": "dark"
     }
   }
 }

@@ -1,0 +1,30 @@
+---
+// Legal pages (Simplified Chinese only), in the same shell as the homepage.
+import Shell from "@/layouts/landing/Shell.astro";
+import { getEntry } from "astro:content";
+
+export function getStaticPaths() {
+  // getStaticPaths is hoisted, so the list lives inside it.
+  return ["privacy-policy", "user-agreement", "subscription-terms", "delete-account"].map((legal) => ({ params: { legal } }));
+}
+
+const { legal } = Astro.params;
+const entry = await getEntry("pages", legal!);
+if (!entry) throw new Error(`Missing legal page ${legal}`);
+const { Content } = await entry.render();
+const { title, description } = entry.data;
+---
+
+<Shell
+  locale="zh-Hans"
+  title={`${title} · MoFlow`}
+  description={description ?? `MoFlow ${title}`}
+  path={`/${legal}`}
+>
+  <article class="legal wrap">
+    <h1>{title}</h1>
+    <div class="legal-body">
+      <Content />
+    </div>
+  </article>
+</Shell>
