@@ -1,0 +1,52 @@
+{
+  "nav": {
+    "features": "Features",
+    "privacy": "Privacy",
+    "whats_new": "What's new",
+    "faq": "FAQ",
+    "download": "Download",
+    "language": "Language"
+  },
+  "hero_note": "Free · iPhone, iPad and Apple Watch · iOS 18 or later",
+  "feature_tags": {
+    "jar": "Mood jar",
+    "write": "Editor",
+    "cabinet": "Jar shelf",
+    "letter": "Weekly letter",
+    "insight": "Insights",
+    "everywhere": "iPhone · iPad · Foldables"
+  },
+  "sections": {
+    "features_eyebrow": "What MoFlow does",
+    "features_title": "A few words are enough",
+    "features_sub": "No need for long entries. A sentence, a photo or a voice note is welcome here.",
+    "privacy_eyebrow": "Privacy",
+    "whats_new_eyebrow": "New in 2.0",
+    "faq_title": "Questions"
+  },
+  "download": {
+    "title": "Start with one ball today",
+    "subtitle": "Download MoFlow and write your first line.",
+    "cta": "Download on the App Store",
+    "note": "Free to download · iOS 18 or later"
+  },
+  "footer": {
+    "tagline": "Let your feelings flow.",
+    "product": "Product",
+    "story": "Our story",
+    "newsletter": "Newsletter",
+    "legal": "Legal",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Use",
+    "subscription": "Subscription Terms",
+    "delete_account": "Delete account",
+    "legal_note": "Legal documents are currently available in Simplified Chinese.",
+    "contact": "Contact",
+    "disclaimer": "MoFlow is a self-care tool and does not provide medical diagnosis or treatment."
+  },
+  "alt": {
+    "screenshot": "MoFlow app screenshot: ",
+    "ipad": "MoFlow on iPad",
+    "app_store": "Download MoFlow on the App Store"
+  }
+}

@@ -1,21 +1,5 @@
 ---
-import Base from "@/layouts/Base.astro";
-import Banner from "@/layouts/components/Banner.astro";
-import Features from "@/layouts/components/Features.astro";
-import Theory from "@/layouts/components/Theory.astro";
-import Testimonial from "@/layouts/components/Testimonial.astro";
-import Cta from "@/layouts/partials/Cta.astro";
-import { getEntryBySlug } from "astro:content";
-
-const homepage = await getEntryBySlug("homepage", "index");
-const { banner, key_features, service, testimonial } = homepage.data;
+import LandingPage from "@/layouts/landing/LandingPage.astro";
 ---
 
-<Base>
-  <!-- banner -->
-  <Banner banner={banner} />
-  <Features />
-  <Theory />
-  <Testimonial testimonial={testimonial} />
-  <Cta />
-</Base>
+<LandingPage locale="zh-Hans" />

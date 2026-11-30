@@ -1,0 +1,91 @@
+{
+  "meta": {
+    "title": "MoFlow 2.0 · Keep every feeling in a jar",
+    "description": "A gentle mood journal: each entry drops a mood ball into this month's jar, and a letter about your week arrives every Sunday. iPhone, iPad and Apple Watch."
+  },
+  "hero": {
+    "eyebrow": "MoFlow 2.0",
+    "title": "Keep every feeling in a jar",
+    "sub": "Write about today and it becomes a little coloured ball. Tilt it, shake it, tap to reread. Day by day, the jar fills up.",
+    "cta": "Download on the App Store"
+  },
+  "features": [
+    {
+      "id": "jar",
+      "title": "Today's jar",
+      "body": "Every mood from this month lives in the jar, and today's new balls glow. Tap one to read what you wrote."
+    },
+    {
+      "id": "write",
+      "title": "Write your way",
+      "body": "Words and photos in one entry, or just a quick line. Stuck? Write with AI and let it ask you a question."
+    },
+    {
+      "id": "cabinet",
+      "title": "Jar shelf and calendar",
+      "body": "One jar a month, lid on, lined up on a shelf. Flip the calendar and read any day from start to finish."
+    },
+    {
+      "id": "letter",
+      "title": "A weekly letter",
+      "body": "Every Sunday at 9 pm, MoFlow reads your week and writes to you: your moods, how you coped, ideas worth noticing."
+    },
+    {
+      "id": "insight",
+      "title": "It gets to know you",
+      "body": "Your profile reads like a small book about you. Xiaolan remembers what you share, and you can view or clear it."
+    },
+    {
+      "id": "everywhere",
+      "title": "On every screen",
+      "body": "iPhone, iPad, foldable iPhone and Apple Watch. Log a moment from widgets, Control Center or Siri."
+    }
+  ],
+  "privacy": {
+    "title": "Yours and only yours",
+    "body": "MoFlow has no ads and never sells your entries. What you write is yours to keep.",
+    "points": [
+      "App lock with Face ID. Widgets hide their content while it's on",
+      "Speech becomes text on your device, never uploaded for recognition",
+      "Only you can read your weekly letters and profile",
+      "View, edit or clear your memories anytime",
+      "Export your entries whenever you like"
+    ],
+    "link_label": "Read the Privacy Policy",
+    "link": "https://moflow.ursb.me/privacy-policy"
+  },
+  "whats_new": {
+    "title": "What's new in 2.0",
+    "intro": "We rebuilt the whole app from scratch. All your entries are still here.",
+    "items": [
+      "Built natively: faster, steadier, soft and rounded everywhere",
+      "The mood jar and jar shelf: fill it daily, put it away monthly",
+      "A new editor with photos, quick notes and Write with AI",
+      "Weekly letters, with pictures and words, written to you",
+      "Side-by-side layouts for iPad and foldable iPhone",
+      "New widgets, Control Center controls, Siri and Apple Watch"
+    ]
+  },
+  "faq": [
+    {
+      "q": "Will my old entries come over to 2.0?",
+      "a": "Yes. The first time you sign in with your existing account, your past entries move over automatically. Just use the same sign-in method as before (Apple or Google)."
+    },
+    {
+      "q": "Which devices does MoFlow support?",
+      "a": "MoFlow needs iOS 18 or later. It works on iPhone, iPad and foldable iPhone, and you can log moods quickly on Apple Watch."
+    },
+    {
+      "q": "Is MoFlow free?",
+      "a": "Yes, it's free to download and use: entries, quick notes, the jar and the calendar. Optional memberships unlock more AI analysis, weekly letters, Chat, memories and more."
+    },
+    {
+      "q": "What happens to what I write?",
+      "a": "Your entries are there for you. AI reads them only to write your analyses, letters and profile. MoFlow has no ads and never sells your entries, and you can turn on app lock or export everything anytime."
+    },
+    {
+      "q": "Can MoFlow replace a therapist?",
+      "a": "No. MoFlow is a self-care tool for noticing and looking after everyday feelings. It isn't a medical product and doesn't diagnose or treat anything. If you're in crisis, please contact local emergency services or a professional."
+    }
+  ]
+}

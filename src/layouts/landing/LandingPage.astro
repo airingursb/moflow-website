@@ -1,0 +1,491 @@
+---
+// MoFlow 2.0 homepage, rendered once per locale.
+// Copy: src/content/landing/<locale>.json (marketing copy, imported)
+//       src/content/ui/<locale>.json      (site chrome strings)
+// Screenshots: public/shots/<locale>/<slot>.webp (see src/i18n/shots.ts)
+import config from "@/config/config.json";
+import {
+  LOCALES,
+  LOCALE_INFO,
+  X_DEFAULT_LOCALE,
+  appStoreUrl,
+  homePath,
+  type Locale,
+} from "@/i18n/locales";
+import { shot, type ShotSlot } from "@/i18n/shots";
+import { getCollection } from "astro:content";
+import "@/styles/landing.css";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+
+const pick = <T extends { id: string }>(entries: T[]): T => {
+  const e = entries.find((x) => x.id.toLowerCase() === locale.toLowerCase());
+  if (!e) throw new Error(`Missing content for locale ${locale}`);
+  return e;
+};
+const copy = pick(await getCollection("landing")).data;
+const ui = pick(await getCollection("ui")).data;
+
+const info = LOCALE_INFO[locale];
+const base = config.site.base_url.replace(/\/$/, "");
+const abs = (p: string) => `${base}${p === "/" ? "" : p}` || base;
+const canonical = abs(homePath(locale));
+const store = appStoreUrl(locale);
+const ogImage = `${base}/og/${locale}.jpg`;
+
+// Feature id -> visual. Colours follow the emotion characters.
+type Visual = { slots: ShotSlot[]; figure: string; ball: string; glow: string };
+const VISUALS: Record<string, Visual> = {
+  jar: { slots: ["jar"], figure: "e0", ball: "e4000", glow: "var(--glow-blue)" },
+  write: { slots: ["editor"], figure: "e6000", ball: "e6000", glow: "var(--glow-mint)" },
+  cabinet: { slots: ["cabinet", "notes"], figure: "e4000", ball: "e5000", glow: "var(--glow-amber)" },
+  letter: { slots: ["weekly"], figure: "e1000", ball: "e1000", glow: "var(--glow-lilac)" },
+  insight: { slots: ["insights"], figure: "e5000", ball: "e3000", glow: "var(--glow-peach)" },
+};
+const phoneFeatures = copy.features.filter((f) => f.id !== "everywhere");
+const everywhere = copy.features.find((f) => f.id === "everywhere");
+
+// Keep short CJK clauses together: split after "，" / "、" / ", " so a heading
+// breaks at the comma instead of mid-word.
+const chunks = (s: string) => s.split(/(?<=[，、,])\s*/).filter(Boolean);
+// "Free · iPhone and iPad · iOS 18" -> each part stays on one line.
+const noteParts = (s: string) => s.split(" · ");
+
+const FIGURES = ["e6000", "e4000", "e5000", "e0", "e3000", "e1000", "e2000"];
+// e0 is the grey "not sure yet" ball; keep it out of decorative sets.
+const BALLS = ["e4000", "e6000", "e5000", "e1000", "e3000", "e2000"];
+const JAR_BALLS = ["e6000", "e4000", "e1000", "e5000", "e6000", "e3000", "e4000", "e2000", "e6000", "e5000", "e4000", "e1000"];
+
+const footerLegal = [
+  { href: "/privacy-policy", label: ui.footer.privacy },
+  { href: "/user-agreement", label: ui.footer.terms },
+  { href: "/subscription-terms", label: ui.footer.subscription },
+  { href: "/delete-account", label: ui.footer.delete_account },
+];
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  name: "MoFlow",
+  operatingSystem: "iOS 18.0 or later",
+  applicationCategory: "HealthApplication",
+  inLanguage: info.htmlLang,
+  description: copy.meta.description,
+  url: canonical,
+  downloadUrl: store,
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+};
+---
+
+<!doctype html>
+<html lang={info.htmlLang} data-locale={locale}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{copy.meta.title}</title>
+    <meta name="description" content={copy.meta.description} />
+    <link rel="canonical" href={canonical} />
+    {
+      LOCALES.map((l) => (
+        <link rel="alternate" hreflang={LOCALE_INFO[l].htmlLang} href={abs(homePath(l))} />
+      ))
+    }
+    <link rel="alternate" hreflang="x-default" href={abs(homePath(X_DEFAULT_LOCALE))} />
+    <link rel="icon" type="image/png" href="/favicon-64.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#FFF9F1" />
+    <meta name="apple-itunes-app" content="app-id=6737146258" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MoFlow" />
+    <meta property="og:title" content={copy.meta.title} />
+    <meta property="og:description" content={copy.meta.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={info.ogLocale} />
+    {
+      LOCALES.filter((l) => l !== locale).map((l) => (
+        <meta property="og:locale:alternate" content={LOCALE_INFO[l].ogLocale} />
+      ))
+    }
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={copy.meta.title} />
+    <meta name="twitter:description" content={copy.meta.description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <link rel="preload" href="/fonts/nunito-latin-800.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={shot(locale, "hero")} as="image" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a class="skip" href="#main">MoFlow</a>
+
+    <header class="site-header">
+      <div class="wrap header-row">
+        <a class="brand" href={homePath(locale)} aria-label="MoFlow">
+          <img src="/art/app-icon.webp" width="32" height="32" alt="" />
+          <span>MoFlow</span>
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <a href="#features">{ui.nav.features}</a>
+          <a href="#privacy">{ui.nav.privacy}</a>
+          <a href="#whats-new">{ui.nav.whats_new}</a>
+          <a href="#faq">{ui.nav.faq}</a>
+        </nav>
+        <div class="header-actions">
+          <details class="lang">
+            <summary aria-label={ui.nav.language}>
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"
+                ><path
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm-8.5 9h17M12 3c2.4 2.6 3.6 5.6 3.6 9S14.4 18.4 12 21M12 3C9.6 5.6 8.4 8.6 8.4 12s1.2 6.4 3.6 9"
+                ></path></svg
+              >
+              <span class="lang-current">{info.label}</span>
+            </summary>
+            <ul>
+              {
+                LOCALES.map((l) => (
+                  <li>
+                    <a
+                      href={homePath(l)}
+                      hreflang={LOCALE_INFO[l].htmlLang}
+                      lang={LOCALE_INFO[l].htmlLang}
+                      aria-current={l === locale ? "true" : undefined}
+                    >
+                      {LOCALE_INFO[l].label}
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </details>
+          <a class="btn btn-grad btn-sm" href={store}>{ui.nav.download}</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- Hero -->
+      <section class="hero">
+        <picture class="hero-bg" aria-hidden="true">
+          <source media="(max-width: 700px)" srcset="/art/hero-scene-sm.webp" />
+          <img src="/art/hero-scene.webp" alt="" />
+        </picture>
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <p class="pill">{copy.hero.eyebrow}</p>
+            <h1 class="hero-title">
+              {chunks(copy.hero.title).map((c) => <span class="chunk">{c}</span>)}
+            </h1>
+            <p class="hero-sub">{copy.hero.sub}</p>
+            <div class="hero-cta">
+              <a class="btn btn-store" href={store} aria-label={ui.alt.app_store}>
+                <svg viewBox="0 0 384 512" width="18" height="22" aria-hidden="true"
+                  ><path
+                    fill="currentColor"
+                    d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"
+                  ></path></svg
+                >
+                <span>{copy.hero.cta}</span>
+              </a>
+            </div>
+            <p class="hero-note">{noteParts(ui.hero_note).map((part, i) => <>{i > 0 && " · "}<span class="note-part">{part}</span></>)}</p>
+          </div>
+
+          <div class="hero-visual">
+            <div class="glow glow-a" aria-hidden="true"></div>
+            <div class="glow glow-b" aria-hidden="true"></div>
+            <figure class="phone phone-back">
+              <img src={shot(locale, "ritual")} width="660" height="1434" alt="" loading="eager" />
+            </figure>
+            <figure class="phone phone-front">
+              <img
+                src={shot(locale, "hero")}
+                width="660"
+                height="1434"
+                alt={`${ui.alt.screenshot}${copy.features[0]?.title ?? ""}`}
+                fetchpriority="high"
+              />
+            </figure>
+            <img class="float fig-hero-a" src="/art/figure_e0.webp" width="160" height="160" alt="" />
+            <img class="float fig-hero-b" src="/art/figure_e4000.webp" width="120" height="120" alt="" />
+            <img class="float ball-a" src="/art/ball_e6000.webp" width="56" height="56" alt="" />
+            <img class="float ball-b" src="/art/ball_e1000.webp" width="44" height="44" alt="" />
+          </div>
+        </div>
+
+        <ul class="mood-row" aria-hidden="true">
+          {FIGURES.map((f, i) => (
+            <li style={`--i:${i}`}><img src={`/art/figure_${f}.webp`} width="96" height="96" alt="" loading="lazy" /></li>
+          ))}
+        </ul>
+      </section>
+
+      <!-- Features -->
+      <section id="features" class="section">
+        <div class="wrap">
+          <header class="section-head">
+            <p class="eyebrow">{ui.sections.features_eyebrow}</p>
+            <h2>{chunks(ui.sections.features_title).map((c) => <span class="chunk">{c}</span>)}</h2>
+            <p class="lead">{ui.sections.features_sub}</p>
+          </header>
+
+          <div class="features">
+            {
+              phoneFeatures.map((f, i) => {
+                const v = VISUALS[f.id];
+                return (
+                  <article class:list={["feature", { flip: i % 2 === 1 }]} id={`feature-${f.id}`}>
+                    <div class="feature-copy">
+                      <p class="tag">
+                        <img src={`/art/ball_${v.ball}.webp`} width="22" height="22" alt="" />
+                        {ui.feature_tags[f.id as keyof typeof ui.feature_tags]}
+                      </p>
+                      <h3>{chunks(f.title).map((c) => <span class="chunk">{c}</span>)}</h3>
+                      <p>{f.body}</p>
+                    </div>
+                    <div class="feature-visual" style={`--glow:${v.glow}`}>
+                      <div class:list={["phones", { pair: v.slots.length > 1 }]}>
+                        {v.slots.map((s, k) => (
+                          <figure class:list={["phone", k === 1 && "phone-second"]}>
+                            <img
+                              src={shot(locale, s)}
+                              width="660"
+                              height="1434"
+                              alt={k === 0 ? `${ui.alt.screenshot}${f.title}` : ""}
+                              loading="lazy"
+                              decoding="async"
+                            />
+                          </figure>
+                        ))}
+                      </div>
+                      <img
+                        class="feature-figure"
+                        src={`/art/figure_${v.figure}.webp`}
+                        width="120"
+                        height="120"
+                        alt=""
+                        loading="lazy"
+                      />
+                    </div>
+                  </article>
+                );
+              })
+            }
+          </div>
+        </div>
+      </section>
+
+      <!-- Everywhere: iPad / foldable -->
+      {
+        everywhere && (
+          <section class="section devices" id="feature-everywhere">
+            <div class="wrap devices-card">
+              <div class="devices-copy">
+                <p class="tag">
+                  <img src="/art/ball_e3000.webp" width="22" height="22" alt="" />
+                  {ui.feature_tags.everywhere}
+                </p>
+                <h3>{chunks(everywhere.title).map((c) => <span class="chunk">{c}</span>)}</h3>
+                <p>{everywhere.body}</p>
+              </div>
+              <div class="devices-visual">
+                <figure class="tablet">
+                  <img src={shot(locale, "ipad")} width="1000" height="1404" alt={ui.alt.ipad} loading="lazy" decoding="async" />
+                </figure>
+                <figure class="phone phone-mini">
+                  <img src={shot(locale, "hero")} width="660" height="1434" alt="" loading="lazy" decoding="async" />
+                </figure>
+              </div>
+            </div>
+          </section>
+        )
+      }
+
+      <!-- Privacy -->
+      <section id="privacy" class="section">
+        <div class="wrap privacy">
+          <div class="privacy-copy">
+            <p class="eyebrow">{ui.sections.privacy_eyebrow}</p>
+            <h2>{chunks(copy.privacy.title).map((c) => <span class="chunk">{c}</span>)}</h2>
+            <p class="lead">{copy.privacy.body}</p>
+            <a class="text-link" href={copy.privacy.link}>{copy.privacy.link_label} →</a>
+            <div class="privacy-art" aria-hidden="true">
+              <img src="/art/jar_glass.webp" width="213" height="262" alt="" loading="lazy" />
+              <img class="privacy-fig" src="/art/figure_e0.webp" width="120" height="120" alt="" loading="lazy" />
+            </div>
+          </div>
+          <ul class="privacy-points">
+            {
+              copy.privacy.points.map((p, i) => (
+                <li>
+                  <span class="check" aria-hidden="true">
+                    <img src={`/art/ball_${BALLS[i % BALLS.length]}.webp`} width="28" height="28" alt="" />
+                  </span>
+                  <span>{p}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </section>
+
+      <!-- What's new -->
+      <section id="whats-new" class="section">
+        <div class="wrap">
+          <header class="section-head">
+            <p class="eyebrow">{ui.sections.whats_new_eyebrow}</p>
+            <h2>{chunks(copy.whats_new.title).map((c) => <span class="chunk">{c}</span>)}</h2>
+            <p class="lead">{copy.whats_new.intro}</p>
+          </header>
+          <ol class="news">
+            {
+              copy.whats_new.items.map((item, i) => (
+                <li>
+                  <img src={`/art/ball_${BALLS[i % BALLS.length]}.webp`} width="40" height="40" alt="" loading="lazy" />
+                  <p>{item}</p>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" class="section">
+        <div class="wrap faq">
+          <h2>{ui.sections.faq_title}</h2>
+          <div class="faq-list">
+            {
+              copy.faq.map((item, i) => (
+                <details open={i === 0}>
+                  <summary>
+                    <span>{item.q}</span>
+                    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                      <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 9l6 6 6-6" />
+                    </svg>
+                  </summary>
+                  <p>{item.a}</p>
+                </details>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <!-- Download -->
+      <section id="download" class="section">
+        <div class="wrap">
+          <div class="download">
+            <div class="download-copy">
+              <h2>{chunks(ui.download.title).map((c) => <span class="chunk">{c}</span>)}</h2>
+              <p class="lead">{ui.download.subtitle}</p>
+              <a class="btn btn-store" href={store} aria-label={ui.alt.app_store}>
+                <svg viewBox="0 0 384 512" width="18" height="22" aria-hidden="true"
+                  ><path
+                    fill="currentColor"
+                    d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"
+                  ></path></svg
+                >
+                <span>{ui.download.cta}</span>
+              </a>
+              <p class="hero-note">{noteParts(ui.download.note).map((part, i) => <>{i > 0 && " · "}<span class="note-part">{part}</span></>)}</p>
+            </div>
+            <div class="jar-art" aria-hidden="true">
+              <div class="jar-balls">
+                {JAR_BALLS.map((b, i) => <img src={`/art/ball_${b}.webp`} width="64" height="64" alt="" style={`--i:${i}`} loading="lazy" />)}
+              </div>
+              <img class="jar-glass" src="/art/jar_glass.webp" width="426" height="524" alt="" loading="lazy" />
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href={homePath(locale)}>
+            <img src="/art/app-icon.webp" width="32" height="32" alt="" />
+            <span>MoFlow</span>
+          </a>
+          <p>{ui.footer.tagline}</p>
+        </div>
+        <div>
+          <h4>{ui.footer.product}</h4>
+          <ul>
+            <li><a href={store}>App Store</a></li>
+            <li><a href="https://blog.ursb.me/posts/moflow/">{ui.footer.story}</a></li>
+            <li><a href="https://quail.ink/moflow">{ui.footer.newsletter}</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>{ui.footer.legal}</h4>
+          <ul>
+            {footerLegal.map((l) => <li><a href={l.href} hreflang="zh-Hans">{l.label}</a></li>)}
+          </ul>
+          {ui.footer.legal_note && <p class="small">{ui.footer.legal_note}</p>}
+        </div>
+        <div>
+          <h4>{ui.footer.contact}</h4>
+          <ul>
+            <li>
+              <a href="https://join.slack.com/t/moflow-community/shared_invite/zt-2u6tni6yf-GEeyXxN5UEJViDnsRq0wfQ">Slack</a>
+            </li>
+            <li><a href="https://www.xiaohongshu.com/user/profile/5cc2d4220000000012014e9c">小红书</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>{ui.nav.language}</h4>
+          <ul>
+            {
+              LOCALES.map((l) => (
+                <li>
+                  <a href={homePath(l)} hreflang={LOCALE_INFO[l].htmlLang} lang={LOCALE_INFO[l].htmlLang}>
+                    {LOCALE_INFO[l].label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+      <div class="wrap footer-bottom">
+        <p>{ui.footer.disclaimer}</p>
+        <p>© {new Date().getFullYear()} MoFlow</p>
+      </div>
+    </footer>
+
+    <script is:inline>
+      // Close the language menu on outside click / Escape.
+      (function () {
+        var d = document.querySelector(".lang");
+        if (!d) return;
+        document.addEventListener("click", function (e) {
+          if (d.open && !d.contains(e.target)) d.open = false;
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape") d.open = false;
+        });
+      })();
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-N1TB7N2ZQJ" is:inline></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-N1TB7N2ZQJ");
+    </script>
+  </body>
+</html>

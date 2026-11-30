@@ -1,0 +1,52 @@
+{
+  "nav": {
+    "features": "기능",
+    "privacy": "개인정보",
+    "whats_new": "2.0 새 기능",
+    "faq": "자주 묻는 질문",
+    "download": "다운로드",
+    "language": "언어"
+  },
+  "hero_note": "무료 · iPhone, iPad, Apple Watch · iOS 18 이상",
+  "feature_tags": {
+    "jar": "기분 유리병",
+    "write": "편집기",
+    "cabinet": "유리병 선반",
+    "letter": "주간 편지",
+    "insight": "인사이트",
+    "everywhere": "iPhone · iPad · 폴더블"
+  },
+  "sections": {
+    "features_eyebrow": "MoFlow와 함께라면",
+    "features_title": "조금만 써도 충분해요",
+    "features_sub": "긴 일기는 필요 없어요. 한 문장, 사진 한 장, 짧은 음성도 소중히 받아 줄게요.",
+    "privacy_eyebrow": "개인정보 보호",
+    "whats_new_eyebrow": "2.0 새 기능",
+    "faq_title": "자주 묻는 질문"
+  },
+  "download": {
+    "title": "오늘의 기분, 구슬 하나부터",
+    "subtitle": "MoFlow를 다운로드하고 첫 문장을 써 보세요.",
+    "cta": "App Store에서 다운로드",
+    "note": "무료 다운로드 · iOS 18 이상"
+  },
+  "footer": {
+    "tagline": "감정이 자유롭게 흐르도록.",
+    "product": "제품",
+    "story": "MoFlow 이야기",
+    "newsletter": "뉴스레터",
+    "legal": "약관 및 개인정보",
+    "privacy": "개인정보 처리방침",
+    "terms": "이용약관",
+    "subscription": "구독 약관",
+    "delete_account": "계정 삭제",
+    "legal_note": "약관 문서는 현재 중국어 간체로만 제공돼요.",
+    "contact": "문의",
+    "disclaimer": "MoFlow는 자기 돌봄 도구이며 의료적 진단이나 치료를 제공하지 않아요."
+  },
+  "alt": {
+    "screenshot": "MoFlow 앱 스크린샷: ",
+    "ipad": "iPad의 MoFlow",
+    "app_store": "App Store에서 MoFlow 다운로드"
+  }
+}
