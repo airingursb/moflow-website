@@ -1,14 +1,20 @@
 ---
-// Legal pages (Simplified Chinese only), in the same shell as the homepage.
+// Legal pages in Simplified Chinese, in the same shell as the homepage. The App Store
+// and the app link these paths, so they must not move.
 import Shell from "@/layouts/landing/Shell.astro";
 import { getEntry } from "astro:content";
 
 export function getStaticPaths() {
-  // getStaticPaths is hoisted, so the list lives inside it.
-  return ["privacy-policy", "user-agreement", "subscription-terms", "delete-account"].map((legal) => ({ params: { legal } }));
+  // getStaticPaths is hoisted, so the lists live inside it.
+  const english = ["privacy-policy", "user-agreement"];
+  return ["privacy-policy", "user-agreement", "subscription-terms", "delete-account"].map((legal) => ({
+    params: { legal },
+    props: { hasEnglish: english.includes(legal) },
+  }));
 }
 
 const { legal } = Astro.params;
+const { hasEnglish } = Astro.props;
 const entry = await getEntry("pages", legal!);
 if (!entry) throw new Error(`Missing legal page ${legal}`);
 const { Content } = await entry.render();
@@ -23,6 +29,7 @@ const { title, description } = entry.data;
 >
   <article class="legal wrap">
     <h1>{title}</h1>
+    {hasEnglish && <p class="legal-alt"><a href={`/en/${legal}`} hreflang="en" lang="en">English version</a></p>}
     <div class="legal-body">
       <Content />
     </div>

@@ -1538,10 +1538,32 @@ h2 {
   font-weight: 900;
   margin-bottom: 28px;
 }
+.legal-alt {
+  margin: -16px 0 24px;
+  font-size: 15px;
+}
+.legal-alt a {
+  color: #5566c8;
+  display: inline-block;
+  min-height: 44px;
+  line-height: 44px;
+}
 .legal-body {
   color: var(--ink-2);
   font-size: 16.5px;
   line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+.legal-body table {
+  border-collapse: collapse;
+  margin: 0 0 1em;
+  font-size: 15px;
+}
+.legal-body :is(th, td) {
+  border: 1px solid var(--line, rgba(0, 0, 0, 0.1));
+  padding: 6px 10px;
+  text-align: left;
+  vertical-align: top;
 }
 .legal-body :is(p, ul, ol) {
   margin: 0 0 1em;
@@ -1567,6 +1589,21 @@ h2 {
 .legal-body ul,
 .legal-body ol {
   padding-left: 1.4em;
+}
+.legal-body ol {
+  list-style: decimal;
+}
+.legal-body ul {
+  list-style: disc;
+}
+.legal-body ul ul {
+  list-style: circle;
+}
+.legal-body li::marker {
+  color: var(--ink-3);
+}
+.legal-body :is(ol, ul) :is(ol, ul) {
+  margin: 0.2em 0 0.4em;
 }
 .notfound {
   text-align: center;

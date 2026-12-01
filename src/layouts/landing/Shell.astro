@@ -34,11 +34,17 @@ const store = appStoreUrl(locale);
 const ogImage = `${base}/og/${locale}.jpg`;
 // In-page anchors on the homepage; links back to it elsewhere.
 const anchorBase = isHome ? "" : homePath(locale);
+// en/ja/ko get the English privacy policy and terms; the rest exist only in zh-Hans.
+const legalEn = locale === "en" || locale === "ja" || locale === "ko";
 const footerLegal = [
-  { href: "/privacy-policy", label: c.footer.privacy },
-  { href: "/user-agreement", label: c.footer.terms },
-  { href: "/subscription-terms", label: c.footer.subscription },
-  { href: "/delete-account", label: c.footer.delete_account },
+  legalEn
+    ? { href: "/en/privacy-policy", label: c.footer.privacy, lang: "en" }
+    : { href: "/privacy-policy", label: c.footer.privacy, lang: "zh-Hans" },
+  legalEn
+    ? { href: "/en/user-agreement", label: c.footer.terms, lang: "en" }
+    : { href: "/user-agreement", label: c.footer.terms, lang: "zh-Hans" },
+  { href: "/subscription-terms", label: c.footer.subscription, lang: "zh-Hans" },
+  { href: "/delete-account", label: c.footer.delete_account, lang: "zh-Hans" },
 ];
 ---
 
@@ -158,7 +164,7 @@ const footerLegal = [
         <div>
           <h4>{c.footer.legal}</h4>
           <ul>
-            {footerLegal.map((l) => <li><a href={l.href} hreflang="zh-Hans">{l.label}</a></li>)}
+            {footerLegal.map((l) => <li><a href={l.href} hreflang={l.lang}>{l.label}</a></li>)}
           </ul>
           {c.footer.legal_note && <p class="small">{c.footer.legal_note}</p>}
         </div>

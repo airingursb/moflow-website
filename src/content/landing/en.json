@@ -105,7 +105,7 @@
   "faq": {
     "title": "Questions",
     "items": [
-      { "q": "Will my old entries come over to 2.0?", "a": "Yes. The first time you sign in with your existing account, everything moves over automatically. Just use the same sign-in method as before (Apple or Google)." },
+      { "q": "Will my old entries come over to 2.0?", "a": "Yes. The first time you sign in with your existing account, everything moves over automatically. Just sign in with the same Apple account as before." },
       { "q": "Is MoFlow free?", "a": "It's free to download, and entries, quick notes, the jar, the calendar and your daily card are free to use. Optional memberships unlock more AI analysis, weekly letters, Chat, memories and more spreads." },
       { "q": "Which devices does it support?", "a": "iOS 18 or later on iPhone, iPad and foldable iPhone, plus quick mood logging on Apple Watch." },
       { "q": "What happens to what I write?", "a": "It's there for you. AI reads your entries only to write your analyses, letters and profile. MoFlow has no ads and never sells your entries." },
@@ -129,7 +129,7 @@
     "terms": "Terms of Use",
     "subscription": "Subscription Terms",
     "delete_account": "Delete account",
-    "legal_note": "Legal documents are currently available in Simplified Chinese.",
+    "legal_note": "Subscription Terms and the account deletion page are currently available in Simplified Chinese only.",
     "contact": "Contact",
     "disclaimer": "MoFlow is a self-care tool and does not provide medical diagnosis or treatment."
   },

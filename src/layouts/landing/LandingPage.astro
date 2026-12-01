@@ -289,7 +289,13 @@ const jsonLd = {
             <p class="tag"><img src="/art/ball_e6000.webp" width="22" height="22" alt="" />{c.privacy.tag}</p>
             <h2><Chunks text={c.privacy.title} locale={locale} /></h2>
             <p class="lead">{c.privacy.body}</p>
-            <a class="text-link" href="/privacy-policy" hreflang="zh-Hans">{c.privacy.link} →</a>
+            {
+              ["en", "ja", "ko"].includes(locale) ? (
+                <a class="text-link" href="/en/privacy-policy" hreflang="en">{c.privacy.link} →</a>
+              ) : (
+                <a class="text-link" href="/privacy-policy" hreflang="zh-Hans">{c.privacy.link} →</a>
+              )
+            }
             <div class="privacy-art" aria-hidden="true">
               <img src="/art/jar_glass.webp" width="213" height="262" alt="" loading="lazy" />
               <img class="privacy-fig" src="/art/figure_e0.webp" width="120" height="120" alt="" loading="lazy" />

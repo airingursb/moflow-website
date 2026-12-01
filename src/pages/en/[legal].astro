@@ -1,0 +1,26 @@
+---
+// English translations of the privacy policy and terms (the Chinese versions prevail).
+// en, ja and ko footers link here.
+import Shell from "@/layouts/landing/Shell.astro";
+import { getEntry } from "astro:content";
+
+export function getStaticPaths() {
+  return ["privacy-policy", "user-agreement"].map((legal) => ({ params: { legal } }));
+}
+
+const { legal } = Astro.params;
+const entry = await getEntry("pages", `en/${legal}`);
+if (!entry) throw new Error(`Missing English legal page ${legal}`);
+const { Content } = await entry.render();
+const { title, description } = entry.data;
+---
+
+<Shell locale="en" title={`${title} · MoFlow`} description={description ?? `MoFlow ${title}`} path={`/en/${legal}`}>
+  <article class="legal wrap">
+    <h1>{title}</h1>
+    <p class="legal-alt"><a href={`/${legal}`} hreflang="zh-Hans" lang="zh-Hans">中文版</a></p>
+    <div class="legal-body">
+      <Content />
+    </div>
+  </article>
+</Shell>
