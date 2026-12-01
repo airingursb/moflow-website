@@ -1,0 +1,111 @@
+{
+  "_doc": "Raw screenshot slots. Each id reads <raw-root>/<device>/<locale>/<src or id>.png (device defaults to iphone; falls back to <raw-root>/<locale>/). full>0 writes a full screen at that width; crops are [x, y, w, h] fractions of the raw screen. Re-check the boxes whenever raws are recaptured.",
+  "jar": {
+    "full": 780,
+    "crops": {
+      "zoom": [
+        0.17,
+        0.215,
+        0.66,
+        0.33
+      ]
+    }
+  },
+  "write": {
+    "full": 0,
+    "crops": {
+      "top": [
+        0,
+        0.085,
+        1,
+        0.37
+      ],
+      "tools": [
+        0,
+        0.912,
+        1,
+        0.05
+      ]
+    }
+  },
+  "cabinet": {
+    "full": 780,
+    "crops": {
+      "shelf": [
+        0.02,
+        0.525,
+        0.96,
+        0.36
+      ]
+    }
+  },
+  "letter": {
+    "full": 0,
+    "crops": {
+      "top": [
+        0.02,
+        0.12,
+        0.96,
+        0.42
+      ]
+    }
+  },
+  "insight": {
+    "full": 0,
+    "crops": {
+      "top": [
+        0.03,
+        0.12,
+        0.94,
+        0.555
+      ]
+    }
+  },
+  "tarot": {
+    "full": 0,
+    "crops": {
+      "card": [
+        0.02,
+        0.122,
+        0.96,
+        0.333
+      ]
+    }
+  },
+  "horoscope": {
+    "full": 0,
+    "crops": {
+      "score": [
+        0.02,
+        0.125,
+        0.96,
+        0.235
+      ]
+    }
+  },
+  "fold": {
+    "device": "ipad",
+    "full": 1400,
+    "crops": {}
+  },
+  "ritual-late": {
+    "full": 0,
+    "crops": {
+      "jar": [
+        0.15,
+        0.27,
+        0.7,
+        0.32
+      ],
+      "toast": [
+        0.15,
+        0.065,
+        0.7,
+        0.06
+      ]
+    },
+    "trim": {
+      "toast": "dark"
+    }
+  }
+}

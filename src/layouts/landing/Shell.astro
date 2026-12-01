@@ -1,0 +1,221 @@
+---
+// Page shell shared by the homepage and the legal pages: head/meta, header, footer.
+import config from "@/config/config.json";
+import {
+  LOCALES,
+  LOCALE_INFO,
+  X_DEFAULT_LOCALE,
+  appStoreUrl,
+  homePath,
+  type Locale,
+} from "@/i18n/locales";
+import { getCollection } from "astro:content";
+import "@/styles/landing.css";
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  /** Path of this page, e.g. "/" or "/privacy-policy". */
+  path: string;
+  isHome?: boolean;
+  jsonLd?: Record<string, unknown>;
+}
+const { locale, title, description, path, isHome = false, jsonLd } = Astro.props;
+
+const entry = (await getCollection("landing")).find((x) => x.id.toLowerCase() === locale.toLowerCase());
+if (!entry) throw new Error(`Missing landing copy for ${locale}`);
+const c = entry.data;
+const info = LOCALE_INFO[locale];
+const base = config.site.base_url.replace(/\/$/, "");
+const abs = (p: string) => `${base}${p === "/" ? "" : p}`;
+const canonical = abs(path);
+const store = appStoreUrl(locale);
+const ogImage = `${base}/og/${locale}.jpg`;
+// In-page anchors on the homepage; links back to it elsewhere.
+const anchorBase = isHome ? "" : homePath(locale);
+// en/ja/ko get the English privacy policy and terms; the rest exist only in zh-Hans.
+const legalEn = locale === "en" || locale === "ja" || locale === "ko";
+const footerLegal = [
+  legalEn
+    ? { href: "/en/privacy-policy", label: c.footer.privacy, lang: "en" }
+    : { href: "/privacy-policy", label: c.footer.privacy, lang: "zh-Hans" },
+  legalEn
+    ? { href: "/en/user-agreement", label: c.footer.terms, lang: "en" }
+    : { href: "/user-agreement", label: c.footer.terms, lang: "zh-Hans" },
+  { href: "/subscription-terms", label: c.footer.subscription, lang: "zh-Hans" },
+  { href: "/delete-account", label: c.footer.delete_account, lang: "zh-Hans" },
+];
+---
+
+<!doctype html>
+<html lang={info.htmlLang} data-locale={locale}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {
+      isHome && (
+        <>
+          {LOCALES.map((l) => <link rel="alternate" hreflang={LOCALE_INFO[l].htmlLang} href={abs(homePath(l))} />)}
+          <link rel="alternate" hreflang="x-default" href={abs(homePath(X_DEFAULT_LOCALE))} />
+        </>
+      )
+    }
+    <link rel="icon" type="image/png" href="/favicon-64.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#FFF9F1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="apple-itunes-app" content="app-id=6737146258" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MoFlow" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={info.ogLocale} />
+    {LOCALES.filter((l) => l !== locale).map((l) => <meta property="og:locale:alternate" content={LOCALE_INFO[l].ogLocale} />)}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <link rel="preload" href="/fonts/nunito-latin-900.woff2" as="font" type="font/woff2" crossorigin />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body>
+    <a class="skip" href="#main">MoFlow</a>
+
+    <header class="site-header">
+      <div class="wrap header-row">
+        <a class="brand" href={homePath(locale)} aria-label="MoFlow">
+          <img src="/art/app-icon.webp" width="32" height="32" alt="" />
+          <span>MoFlow</span>
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <a href={`${anchorBase}#features`}>{c.nav.features}</a>
+          <a href={`${anchorBase}#tarot`}>{c.nav.tarot}</a>
+          <a href={`${anchorBase}#privacy`}>{c.nav.privacy}</a>
+          <a href={`${anchorBase}#faq`}>{c.nav.faq}</a>
+        </nav>
+        <div class="header-actions">
+          <details class="lang">
+            <summary aria-label={c.nav.language}>
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"
+                ><path
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm-8.5 9h17M12 3c2.4 2.6 3.6 5.6 3.6 9S14.4 18.4 12 21M12 3C9.6 5.6 8.4 8.6 8.4 12s1.2 6.4 3.6 9"
+                ></path></svg
+              >
+              <span class="lang-current">{info.label}</span>
+            </summary>
+            <ul>
+              {
+                LOCALES.map((l) => (
+                  <li>
+                    <a
+                      href={homePath(l)}
+                      hreflang={LOCALE_INFO[l].htmlLang}
+                      lang={LOCALE_INFO[l].htmlLang}
+                      aria-current={l === locale ? "true" : undefined}
+                    >
+                      {LOCALE_INFO[l].label}
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </details>
+          <a class="btn btn-grad btn-sm" href={store}>{c.nav.download}</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+
+    <footer class="site-footer">
+      <div class="wrap footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href={homePath(locale)}>
+            <img src="/art/app-icon.webp" width="32" height="32" alt="" />
+            <span>MoFlow</span>
+          </a>
+          <p>{c.footer.tagline}</p>
+        </div>
+        <div>
+          <h4>{c.footer.product}</h4>
+          <ul>
+            <li><a href={store}>App Store</a></li>
+            <li><a href="https://blog.ursb.me/posts/moflow/">{c.footer.story}</a></li>
+            <li><a href="https://quail.ink/moflow">{c.footer.newsletter}</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>{c.footer.legal}</h4>
+          <ul>
+            {footerLegal.map((l) => <li><a href={l.href} hreflang={l.lang}>{l.label}</a></li>)}
+          </ul>
+          {c.footer.legal_note && <p class="small">{c.footer.legal_note}</p>}
+        </div>
+        <div>
+          <h4>{c.footer.contact}</h4>
+          <ul>
+            <li><a href="https://join.slack.com/t/moflow-community/shared_invite/zt-2u6tni6yf-GEeyXxN5UEJViDnsRq0wfQ">Slack</a></li>
+            <li><a href="https://www.xiaohongshu.com/user/profile/5cc2d4220000000012014e9c">小红书</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>{c.nav.language}</h4>
+          <ul>
+            {
+              LOCALES.map((l) => (
+                <li>
+                  <a href={homePath(l)} hreflang={LOCALE_INFO[l].htmlLang} lang={LOCALE_INFO[l].htmlLang}>
+                    {LOCALE_INFO[l].label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+      <div class="wrap footer-bottom">
+        <p>{c.footer.disclaimer}</p>
+        <p>© {new Date().getFullYear()} MoFlow</p>
+      </div>
+    </footer>
+
+    <script is:inline>
+      (function () {
+        var d = document.querySelector(".lang");
+        if (!d) return;
+        document.addEventListener("click", function (e) {
+          if (d.open && !d.contains(e.target)) d.open = false;
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape") d.open = false;
+        });
+      })();
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-N1TB7N2ZQJ" is:inline></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-N1TB7N2ZQJ");
+    </script>
+  </body>
+</html>

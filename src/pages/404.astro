@@ -1,31 +1,13 @@
 ---
-import Base from "@/layouts/Base.astro";
-import { markdownify } from "@/lib/utils/textConverter";
-import { Image } from "astro:assets";
-import { getEntryBySlug } from "astro:content";
-import config from "@/config/config.json";
-
-const { logo } = config.site;
-const entry = await getEntryBySlug("pages", "404");
-const { Content } = await entry.render();
+import Shell from "@/layouts/landing/Shell.astro";
+import { homePath } from "@/i18n/locales";
 ---
 
-<Base title={entry.data.title}>
-  <section class="section">
-    <div class="container">
-      <div class="flex h-[40vh] items-center justify-center">
-        <div class="text-center">
-          <Image
-            src="/images/404.png"
-            class="mb-4 inline"
-            alt="logo"
-            height={120}
-            width={120}
-          />
-          <h1 class="mb-4" set:html={markdownify(entry.data.title)} />
-          <Content />
-        </div>
-      </div>
-    </div>
+<Shell locale="zh-Hans" title="404 · MoFlow" description="页面不存在 · Page not found" path="/404">
+  <section class="legal wrap notfound">
+    <img src="/art/figure_e0.webp" width="140" height="140" alt="" />
+    <h1>404</h1>
+    <p>这一页不在罐子里。<br /><span lang="en">This page isn't in the jar.</span></p>
+    <p><a class="text-link" href={homePath("zh-Hans")}>MoFlow →</a></p>
   </section>
-</Base>
+</Shell>
